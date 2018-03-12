@@ -27,3 +27,29 @@ namic, ax As Dynamic, ay As Dynamic, az As Dynamic, ba As Dynamic, bb As Dynamic
 ```
 
 Unlike the official interpreter, including a 64th argument in `brs` will result in a clear runtime error.  Including many more arguments is likely to crash a Roku device, causing a sudden reboot.  `brs` doesn't shell out to `shutdown -r` because that'd be really annoying.  You'll just get an error message.
+
+# Inconsistency between `exitwhile` and `exitfor`
+BrightScript typically allows a two-word version and a one-word version of language-level statements, e.g. `end if` and `endif` are equivalent.  It's possible to exit a `while` loop early with either `exitwhile` or `exit while`:
+
+```brightscript
+i = 0
+while i < 10
+    if i = 3 then exitwhile ' or `exit while`
+end while
+```
+
+However, `exitfor` is not a reserved word and can be used for any arbitrary variable.  It _does not_ exit `for` loops early:
+
+```brightscript
+exitfor = false
+
+for i = 0 to 10
+    if i = 3 then
+        exitfor = true
+        exit for
+    end if
+end for
+
+print "exited early?"
+print exitfor
+```
