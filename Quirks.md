@@ -53,3 +53,24 @@ end for
 print "exited early?"
 print exitfor
 ```
+
+# Loop counters stay in-scope after loop exit
+In most languages, the counter variable used in a `for ... to` loop is in-scope only in the body of that loop, e.g. in JavaScript:
+
+```javascript
+for (let i = 0; i < 10; i++) {
+    // do something with i
+}
+
+console.log(i); // ReferenceError: i is not defined
+```
+
+In BrightScript, however, the `for ... to` loop counter remains in-scope and is _incremented once more after the loop exits_, e.g.:
+
+```brightscript
+for i = 0 to 10
+    ' do something with i
+end for
+
+print i ' i is now 11
+```
