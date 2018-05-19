@@ -74,3 +74,28 @@ end for
 
 print i ' i is now 11
 ```
+
+# Print Helper Function Scoping
+BrightScript's documentation [describes two functions](https://sdkdocs.roku.com/display/sdkdoc/Program+Statements#ProgramStatements-PRINTitemlist) that exist to make `print` statements easier to format:
+
+* `Pos(dummy)`, which returns the current output cursor position
+* `Tab(position)`, which "moves the cursor to the specified position on the current line"
+
+`Pos` seems to always be in scope.  For instance, this is perfectly valid:
+
+```brightscript
+position = pos(0)
+print "position = " position
+
+' or use it inline
+print "current position is " pos(0)
+```
+
+`Tab` is **only** in scope when evaluating a `print` statement, so this results in a syntax error on Roku devices:
+
+```brightscript
+print tab(8) "this is indented eight characters"
+
+indent = tab(8) ' <<< syntax error here!
+print indent "this is indented eight characters"
+```
