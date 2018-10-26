@@ -99,3 +99,23 @@ print tab(8) "this is indented eight characters"
 indent = tab(8) ' <<< syntax error here!
 print indent "this is indented eight characters"
 ```
+
+# Non-reserved Keywords
+Some keywords (so far, only `as` and `in` have been found) are not actually reserved, and can thus be used as valid variable names.  This leads to some hilariously opaque-but-valid code, e.g.:
+
+```brightscript
+function a(as as string) as string
+    in = [ as, as ]
+
+    for each in in in
+        print in
+    end for
+
+    return as
+end function
+
+
+function Main()
+    a("silly") ' prints "silly" twice
+end function
+```
